@@ -61,6 +61,13 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
+      - name: ④ 노션 저장 (원문 포함, 비공개)
+        continue-on-error: true
+        run: python notion_save.py
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DB_ID: ${{ secrets.NOTION_DB_ID }}
+
       - name: ③ 기록 커밋
         if: always()
         run: |
