@@ -1,11 +1,16 @@
-# 수집 소스 (계획서 5장). 최소 버전: 기사 2 + 유튜브 우선1 6 + 구글뉴스 1
-# filter: false = 키워드 필터 없이 전부 받기
+# 수집 소스 (계획서 5장 + 11-2 기술 트랙)
+# track: 동향 / 기술 (안 쓰면 키워드로 자동 판단)
+# filter: false = 키워드 필터 없이 전부 받기 (기본은 필터 적용)
 
 articles:
   - name: 전기신문
     url: https://www.electimes.com/rss/allArticle.xml
   - name: 전기저널
     url: https://www.keaj.kr/rss/allArticle.xml
+  - name: IEEE Spectrum
+    url: https://spectrum.ieee.org/feeds/topic/energy.rss
+    track: 기술
+    filter: false
 
 youtube:
   - name: 한전KPS
@@ -22,6 +27,38 @@ youtube:
   - name: 전기ON
     channel_id: UC8U42A3jxexssZvjvx6pDkA
 
-# 검색어 자체가 주제라서 키워드 필터 없이 받음
+# 구글 뉴스 검색 (하루 1번만 부름)
 google_news:
-  - 한전KPS
+  # 동향
+  - q: 한전KPS
+    track: 동향
+    filter: false
+  - q: 한국수력원자력
+    track: 동향
+  - q: 전력거래소
+    track: 동향
+  - q: 계획예방정비 OR 발전설비 정비
+    track: 동향
+    filter: false
+  - q: 데이터센터 전력
+    track: 동향
+  # 기술
+  - q: HVDC
+    track: 기술
+    filter: false
+  - q: 서해안 에너지 고속도로
+    track: 기술
+    filter: false
+  - q: 그리드포밍
+    track: 기술
+    filter: false
+  - q: 한국전기연구원
+    track: 기술
+    filter: false
+  - q: ESS 전력망
+    track: 기술
+  - q: 예지정비 OR 스마트정비 발전소
+    track: 기술
+    filter: false
+  - q: LS전선 OR LS일렉트릭 OR 효성중공업   # 주식 기사 많음 → 기술 키워드 필터
+    track: 기술
