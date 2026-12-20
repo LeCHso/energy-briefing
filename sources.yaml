@@ -7,6 +7,30 @@ articles:
     url: https://www.electimes.com/rss/allArticle.xml
   - name: 전기저널
     url: https://www.keaj.kr/rss/allArticle.xml
+  # 2026-12-21 전문지 추가 (구글뉴스 의존 줄이기). 키워드 필터 적용
+  - name: 에너지신문
+    url: https://www.energy-news.co.kr/rss/allArticle.xml
+  - name: 에너지타임즈
+    url: https://www.energytimes.kr/rss/allArticle.xml
+  - name: 전력신문
+    url: https://www.epnews.co.kr/rss/allArticle.xml
+  - name: 일렉트릭파워
+    url: https://www.epj.co.kr/rss/allArticle.xml
+  - name: 한국원자력신문
+    url: http://www.knpnews.com/rss/allArticle.xml
+  - name: 투데이에너지
+    url: https://www.todayenergy.kr/rss/allArticle.xml
+  - name: 에너지데일리
+    url: https://www.energydaily.co.kr/rss/allArticle.xml
+  - name: 이투뉴스
+    url: https://www.e2news.com/rss/allArticle.xml
+  # 해외 (영어, 기술 키워드로 걸림)
+  - name: Utility Dive
+    url: https://www.utilitydive.com/feeds/news/
+  - name: POWER Magazine
+    url: https://www.powermag.com/feed/
+  - name: Power Engineering
+    url: https://www.power-eng.com/feed/
   - name: IEEE Spectrum
     url: https://spectrum.ieee.org/feeds/topic/energy.rss
     track: 기술
