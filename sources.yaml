@@ -1,0 +1,27 @@
+# 수집 소스 (계획서 5장). 최소 버전: 기사 2 + 유튜브 우선1 6 + 구글뉴스 1
+# filter: false = 키워드 필터 없이 전부 받기
+
+articles:
+  - name: 전기신문
+    url: https://www.electimes.com/rss/allArticle.xml
+  - name: 전기저널
+    url: https://www.keaj.kr/rss/allArticle.xml
+
+youtube:
+  - name: 한전KPS
+    channel_id: UC_ECiduojf2ZFrddmMSuPKA
+    filter: false
+  - name: 한국전력 KEPCO
+    channel_id: UC5UYeBQdzHjOh_vBoDQDkDQ
+  - name: 한수원 KHNP
+    channel_id: UC2aTzMMSYcTbPnCWufTYu5A
+  - name: 전력거래소 KPX
+    channel_id: UCQJw3BULgZq4UG1-wFcpyxw
+  - name: 전력연구원
+    channel_id: UCSpooy1tU5JYM0oXtV_eINA
+  - name: 전기ON
+    channel_id: UC8U42A3jxexssZvjvx6pDkA
+
+# 검색어 자체가 주제라서 키워드 필터 없이 받음
+google_news:
+  - 한전KPS

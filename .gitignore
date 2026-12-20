@@ -1,0 +1,4 @@
+.venv/
+today.json
+__pycache__/
+.env

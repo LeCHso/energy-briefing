@@ -1,0 +1,71 @@
+name: daily-briefing
+
+on:
+  schedule:
+    - cron: '0 23 * * *'   # 매일 한국시간 08:00 (UTC 23:00)
+  workflow_dispatch:        # Actions 화면의 수동 실행 버튼
+    inputs:
+      hours:
+        description: '최근 몇 시간 기사를 모을까 (시험용)'
+        default: '24'
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: daily-briefing
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: ① 수집
+        run: |
+          pip install -q -r requirements.txt
+          python collect.py
+        env:
+          HOURS: ${{ inputs.hours || '24' }}
+
+      - name: ② 요약 (Claude 구독)
+        id: claude
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            prompt.md의 지시를 따라 today.json을 읽고,
+            today.json의 date 값으로 briefings/<date>.md 파일 하나만 만들어라.
+            다른 파일은 건드리지 마라.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Write,Edit"
+            --disallowedTools "Bash,WebFetch,WebSearch"
+
+      - name: ② 백업 요약 (Gemini, Claude 실패 시)
+        run: python fallback_gemini.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: ③ 텔레그램 발송
+        run: python send.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: ③ 기록 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add briefings/ || true
+          git diff --cached --quiet || git commit -m "briefing: $(date -u -d '+9 hours' +%F)"
+          git push
