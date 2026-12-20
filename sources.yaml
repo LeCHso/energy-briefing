@@ -66,6 +66,9 @@ google_news:
     filter: false
   - q: 데이터센터 전력
     track: 동향
+  - q: 전력수급기본계획   # 12차 정부안 2027-01 예정
+    track: 동향
+    filter: false
   # 기술
   - q: HVDC
     track: 기술
