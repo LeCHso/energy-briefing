@@ -95,7 +95,8 @@ def exists(db, link, token):
 
 
 def main():
-    token, db = os.environ.get("NOTION_TOKEN"), os.environ.get("NOTION_DB_ID")
+    token = os.environ.get("NOTION_TOKEN")
+    db = os.environ.get("NOTION_DB_ID") or "43c704ba1ef881d1b7e7e103195dbf8c"  # 기사 DB (비밀 아님)
     if not token or not db:
         print("NOTION_TOKEN / NOTION_DB_ID 없음 → 건너뜀")
         return 0
